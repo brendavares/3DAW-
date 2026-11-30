@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Albergue - Sistema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema do Albergue</h1>
+        <nav>
+            <button onclick="mostrar('cliente')">Cliente</button>
+            <button onclick="mostrar('admin')">Administrador</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Área do cliente -->
+        <section id="cliente" class="painel">
+            <h2>Reservar uma cama</h2>
+
+            <div class="linha">
+                <label>Data de entrada
+                    <input id="inicio" type="date">
+                </label>
+
+                <label>Data de saída
+                    <input id="fim" type="date">
+                </label>
+
+                <button onclick="buscar()">Buscar camas</button>
+            </div>
+
+            <div id="resultado"></div>
+
+            <h2>Reservar</h2>
+
+            <form id="reserva" onsubmit="reservar(event)">
+                <label>Nome
+                    <input id="nome" required>
+                </label>
+
+                <label>E-mail
+                    <input id="email" type="email" required>
+                </label>
+
+                <label>ID da cama escolhida
+                    <input id="idCama" type="number" required>
+                </label>
+
+                <button>Confirmar agendamento</button>
+            </form>
+        </section>
+
+        <!-- Área do administrador -->
+        <section id="admin" class="painel escondido">
+            <h2>Quartos</h2>
+
+            <form id="formQuarto" onsubmit="salvarQuarto(event)">
+                <input id="idQuarto" type="hidden">
+
+                <label>Nome
+                    <input id="nomeQuarto" placeholder="A1" required>
+                </label>
+
+                <label>Quantidade de camas
+                    <select id="quantidade">
+                        <option>4</option>
+                        <option>8</option>
+                        <option>12</option>
+                    </select>
+                </label>
+
+                <label>Banheiro
+                    <select id="banheiro">
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </label>
+
+                <button>Salvar quarto</button>
+                <button type="button" onclick="limparQuarto()">Novo</button>
+            </form>
+
+            <div id="listaQuartos"></div>
+
+            <h2>Camas</h2>
+
+            <form onsubmit="salvarCama(event)">
+                <input id="idCamaAdm" type="hidden">
+
+                <label>Quarto
+                    <select id="quartoCama"></select>
+                </label>
+
+                <label>Status
+                    <select id="statusCama">
+                        <option value="disponivel">Disponível</option>
+                        <option value="manutencao">Manutenção</option>
+                    </select>
+                </label>
+
+                <label>Características
+                    <input id="descCama" placeholder="Beliche inferior, perto da janela">
+                </label>
+
+                <button>Salvar cama</button>
+                <button type="button" onclick="limparCama()">Nova</button>
+            </form>
+
+            <div id="listaCamas"></div>
+
+            <h2>Agendamentos</h2>
+            <div id="listaAgendamentos"></div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

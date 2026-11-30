@@ -1,0 +1,149 @@
+
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f1ed;
+    color: #333;
+}
+
+header {
+    background-color: #496354;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 15px;
+}
+
+nav button {
+    background-color: #e4c9a8;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button:hover {
+    background-color: #d5b58d;
+}
+
+/*parte principal*/
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.painel {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.escondido {
+    display: none;
+}
+
+/*títulos*/
+h2 {
+    color: #496354;
+    margin-bottom: 20px;
+    margin-top: 10px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/*formulários*/
+form,
+.linha {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: bold;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    width: 100%;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #496354;
+}
+
+button {
+    background-color: #496354;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #374c40;
+}
+
+#resultado,
+#listaQuartos,
+#listaCamas,
+#listaAgendamentos {
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+#resultado div,
+#listaQuartos div,
+#listaCamas div,
+#listaAgendamentos div {
+    background-color: #f4f1ed;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+#listaQuartos button,
+#listaCamas button {
+    margin-top: 10px;
+    margin-right: 5px;
+}
+
+/*responsividade*/
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+
+    .painel {
+        padding: 15px;
+    }
+
+    nav button {
+        width: 100%;
+    }
+}
