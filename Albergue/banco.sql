@@ -46,7 +46,6 @@ CREATE TABLE pagamento (
  FOREIGN KEY (id_agendamento) REFERENCES agendamento(id_agendamento) ON DELETE CASCADE
 );
 
--- Dados iniciais opcionais:
 INSERT INTO quarto (nome, quantidade_camas, tem_banheiro) VALUES ('A1',4,1);
 INSERT INTO cama (id_quarto,status) VALUES (1,'disponivel'),(1,'disponivel'),(1,'disponivel'),(1,'disponivel');
 INSERT INTO caracteristicas (id_cama,descricao) VALUES (1,'Beliche superior, perto da janela'),(2,'Beliche inferior'),(3,'Beliche superior'),(4,'Beliche inferior, perto da porta');
