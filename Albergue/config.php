@@ -2,7 +2,7 @@
 $host = 'localhost';
 $db = 'albergue';
 $user = 'root';
-$password = ''; // ajuste para a senha do seu MySQL
+$password = '';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $password);
