@@ -36,7 +36,6 @@ function erro(e) {
     alert(e.message);
 }
 
-// Buscar camas disponíveis
 async function buscar() {
     try {
         const inicio = document.getElementById('inicio').value;
@@ -63,12 +62,10 @@ async function buscar() {
     }
 }
 
-// Selecionar cama
 function escolher(id) {
     document.getElementById('idCama').value = id;
 }
 
-// Realizar reserva
 async function reservar(e) {
     e.preventDefault();
 
@@ -89,7 +86,6 @@ async function reservar(e) {
     }
 }
 
-// Carregar dados do administrador
 async function carregarAdmin() {
     try {
         const quartos = await chamada('quartos');
@@ -138,7 +134,6 @@ async function carregarAdmin() {
     }
 }
 
-// Salvar quarto
 async function salvarQuarto(e) {
     e.preventDefault();
 
@@ -158,7 +153,6 @@ async function salvarQuarto(e) {
     }
 }
 
-// Editar quarto
 function editarQuarto(id, nome, qtd, ban) {
     document.getElementById('idQuarto').value = id;
     document.getElementById('nomeQuarto').value = nome;
@@ -166,13 +160,11 @@ function editarQuarto(id, nome, qtd, ban) {
     document.getElementById('banheiro').value = ban;
 }
 
-// Limpar formulário de quarto
 function limparQuarto() {
     document.getElementById('formQuarto').reset();
     document.getElementById('idQuarto').value = '';
 }
 
-// Excluir quarto
 async function excluirQuarto(id) {
     if (confirm('Excluir este quarto?')) {
         try {
@@ -188,7 +180,6 @@ async function excluirQuarto(id) {
     }
 }
 
-// Salvar cama
 async function salvarCama(e) {
     e.preventDefault();
 
@@ -208,7 +199,6 @@ async function salvarCama(e) {
     }
 }
 
-// Editar cama
 function editarCama(id, quarto, status, desc) {
     document.getElementById('idCamaAdm').value = id;
     document.getElementById('quartoCama').value = quarto;
@@ -216,13 +206,11 @@ function editarCama(id, quarto, status, desc) {
     document.getElementById('descCama').value = desc;
 }
 
-// Limpar formulário de cama
 function limparCama() {
     document.getElementById('idCamaAdm').value = '';
     document.getElementById('descCama').value = '';
 }
 
-// Excluir cama
 async function excluirCama(id) {
     if (confirm('Excluir esta cama?')) {
         try {
